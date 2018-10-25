@@ -5,11 +5,6 @@ As mentioned in the :ref:`design` section, Lachesis communicates with the App
 through an ``AppProxy`` interface, which exposes three methods for Lachesis to 
 call the App. Here we explain how to implement this API. 
 
-**Note**: 
-The Snapshot and Restore methods of the API are still work in progress. They are 
-necessary for the :ref:`fastsync` protocol which is not completely ready yet. It 
-is safe to just implement stubs for these methods.
-
 Inmem
 -----
 
@@ -25,10 +20,10 @@ process as your handler):
   package main
   
   import (
-  	"github.com/andrecronje/lachesis/src/lachesis"
-  	"github.com/andrecronje/lachesis/src/crypto"
-  	"github.com/andrecronje/lachesis/src/poset"
-  	"github.com/andrecronje/lachesis/src/proxy/inmem"
+  	"github.com/Fantom-foundation/lachesis/src/lachesis"
+  	"github.com/Fantom-foundation/lachesis/src/crypto"
+  	"github.com/Fantom-foundation/lachesis/src/poset"
+  	"github.com/Fantom-foundation/lachesis/src/proxy/inmem"
   )
   
   // Implements proxy.ProxyHandler interface
@@ -112,9 +107,9 @@ Assuming there is a Lachesis node running with its proxy listening on
   import (
   	"time"
   
-  	"github.com/andrecronje/lachesis/src/crypto"
-  	"github.com/andrecronje/lachesis/src/poset"
-  	"github.com/andrecronje/lachesis/src/proxy/socket/lachesis"
+  	"github.com/Fantom-foundation/lachesis/src/crypto"
+  	"github.com/Fantom-foundation/lachesis/src/poset"
+  	"github.com/Fantom-foundation/lachesis/src/proxy/socket/lachesis"
   )
   
   // Implements proxy.ProxyHandler interface
