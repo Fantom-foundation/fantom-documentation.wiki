@@ -115,13 +115,13 @@ If that command returns “Hello World”, then Go is successfully installed and
 By downloading and installing the latest Go package and setting its paths, you now have a PC/machine to use for Go development.
 
 ### Lachesis and dependencies
-Clone the [repository](https://github.com/andrecronje/lachesis) in the appropriate
+Clone the [repository](https://github.com/Fantom-foundation/lachesis) in the appropriate
 GOPATH subdirectory:
 
 ```bash
-$ mkdir -p $GOPATH/src/github.com/andrecronje/
-$ cd $GOPATH/src/github.com/andrecronje
-[...]/andrecronje$ git clone https://github.com/andrecronje/lachesis.git
+$ mkdir -p $GOPATH/src/github.com/Fantom-foundation/
+$ cd $GOPATH/src/github.com/Fantom-foundation
+[...]/Fantom-foundation$ git clone https://github.com/Fantom-foundation/lachesis.git
 ```
 Lachesis uses [Glide](http://github.com/Masterminds/glide) to manage dependencies.
 
