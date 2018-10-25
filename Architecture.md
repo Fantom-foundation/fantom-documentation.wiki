@@ -1,41 +1,3 @@
-Consensus and Blockchain
-------------------------
-
-At the core of Lachesis is an algorithm insuring that all participants process the 
-same transactions in the same order. We have chosen to implement a system 
-suitable for the most adversarial conditions - with powerful attackers. This is 
-known as Byzantine Fault Tolerance (BFT) and has been a field of research for 
-over 30 years. Our system is based on our interpretation of a paper published by
-Leemon Baird in 2016 `<http://www.swirlds.com/downloads/SWIRLDS-TR-2016-01.pdf>`__  
-which describes a method for extracting a consensus order of events from a 
-data structure representing the history of gossip between a set of participants.
-Instead of only gossiping transactions and exchanging votes directly, members 
-gossip about gossip itself; something that can be represented in a Directed 
-Acyclic Graph (DAG) - the poset. The algorithm for extracting a consensus 
-order from the poset is proven to work and attains the theoretical limits of
-Byzantine fault-tolerance in terms of the number and power of the malicious
-members it can cope with. The messaging routines required to gossip and create 
-the poset are very simple compared to other BFT algorithms. The poset 
-itself, however, is not ideal for representing the ordered list of transactions 
-because it is a two-dimensional object which doesn't explicitly express a linear 
-order of the items it contains. Hence, we developed a method to map the 
-poset onto a blockchain. 
-
-A blockchain is a data structure where transactions are packaged in hash-linked 
-blocks. Each block is identified by a cryptographic hash and contains a hash of 
-the previous block, so that blocks can form a chain from the first block ever to 
-the last formed block. In this way, all the block - and transactions - are 
-connected via a linear linked list structure. In our system, blocks contain a 
-collection of signatures of their own hash from the participants. A block with 
-valid signatures from at least one third of validators can be considered valid 
-because - by hypothesis - at least one of those signatures is from an honest 
-member. 
-
-Projecting the poset onto a blockchain makes it much easier for third 
-parties to verify the consensus order. It makes it possible to build 
-light-clients and to integrate Poset based systems with other blockchains. 
-For more detail about the projection method, please refer to :ref:`blockchain`
-
 Proxy
 -----
 
@@ -99,13 +61,6 @@ implementation prioritization.
 
 Core
 ----
-
-The core of Lachesis is the component that maintains and computes the poset.  
-The consensus algorithm, invented by Leemon Baird, is best described in the 
-`white-paper <http://www.swirlds.com/downloads/SWIRLDS-TR-2016-01.pdf>`__  
-and its `accompanying document 
-<http://www.swirlds.com/downloads/SWIRLDS-TR-2016-02.pdf>`__. 
-
 The poset itself is a data structure that contains all the information about  
 the history of the gossip and thereby grows and grows in size as gossip spreads.  
 There are various strategies to keep the size of the poset limited. In our  
