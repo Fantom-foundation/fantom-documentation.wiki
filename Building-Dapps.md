@@ -46,10 +46,10 @@ Setup
 Option 1: Connect directly to testnet at;
 -----------------------------------------
 
-http://18.221.128.6:8080
+https://vm.fantom.services
 
 Example call; [<span
-class="underline">http://18.221.128.6:8080/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4</span>](http://18.221.128.6:8080/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4)
+class="underline">https://vm.fantom.services/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4</span>](https://vm.fantom.services/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4)
 
 Option 2: Host own local node;
 ------------------------------
