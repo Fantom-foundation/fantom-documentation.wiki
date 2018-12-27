@@ -548,7 +548,7 @@ data: callData,
 
 }
 
-axios.post('http://18.224.109.107:8080/call', stx)
+axios.post('https://vm.fantom.services/call', stx)
 
 .then(function (response) {
 
