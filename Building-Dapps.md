@@ -1,44 +1,44 @@
-**[Setup](#setup) 0**
+**[Setup](#setup)**
 
 > [Option 1: Connect directly to testnet
-> at;](#option-1-connect-directly-to-testnet-at) 0
+> at;](#option-1-connect-directly-to-testnet-at)
 >
-> [Option 2: Host own local node;](#option-2-host-own-local-node) 1
+> [Option 2: Host own local node;](#option-2-host-own-local-node)
 >
-> [Step 0 Docker](#step-0-docker) 1
+> [Step 0 Docker](#step-0-docker)
 >
-> [Step 1 Installing Go (Ubuntu)](#step-1-installing-go-ubuntu) 1
+> [Step 1 Installing Go (Ubuntu)](#step-1-installing-go-ubuntu)
 >
-> [Step 1 Setup](#step-1-setup) 1
+> [Step 1 Setup](#step-1-setup)
 >
-> [Step 2 Clone Repo](#step-2-clone-repo) 1
+> [Step 2 Clone Repo](#step-2-clone-repo)
 >
-> [Step 3 (Optional, hard mode)](#step-3-optional-hard-mode) 2
+> [Step 3 (Optional, hard mode)](#step-3-optional-hard-mode)
 >
-> [Running the node](#running-the-node) 3
+> [Running the node](#running-the-node)
 >
-> [Example Commands](#example-commands) 4
+> [Example Commands](#example-commands)
 
-**[HTTP API](#http-api) 4**
+**[HTTP API](#http-api)**
 
-> [Get controlled accounts](#get-controlled-accounts) 4
+> [Get controlled accounts](#get-controlled-accounts)
 >
-> [Get any account](#get-any-account) 4
+> [Get any account](#get-any-account)
 >
 > [Send transactions from controlled
-> accounts](#send-transactions-from-controlled-accounts) 5
+> accounts](#send-transactions-from-controlled-accounts)
 >
-> [Get Transaction receipt](#get-transaction-receipt) 5
+> [Get Transaction receipt](#get-transaction-receipt)
 >
-> [Send raw signed transactions](#send-raw-signed-transactions) 5
+> [Send raw signed transactions](#send-raw-signed-transactions)
 
-**[Deploying a contract](#deploying-a-contract) 7**
+**[Deploying a contract](#deploying-a-contract)**
 
-> [Create bytecode from solidity file](#create-bytecode-from-solidity) 7
+> [Create bytecode from solidity file](#create-bytecode-from-solidity)
 >
-> [Get Contract Address](#get-contract-address) 8
+> [Get Contract Address](#get-contract-address)
 >
-> [Call the Deployed Contract](#call-the-deployed-contract) 9
+> [Call the Deployed Contract](#call-the-deployed-contract)
 
 Setup
 =====
@@ -68,7 +68,7 @@ n=3 BUILD\_DIR="$PWD" ./docker/builder/scale.bash
 
 -   glider base Docker Image with:
 
--   git clone https://github.com/Fantom-foundation/evm \# or \`cd
+-   git clone https://github.com/Fantom-foundation/go-evm \# or \`cd
     > $GOPATH/src/github.com/Fantom-foundation\`  
     > cd evm/docker/glider  
     > docker build --compress --squash --force-rm --tag "${PWD\#\#\*/}"
@@ -108,11 +108,11 @@ mkdir -p $GOPATH/src/github.com/Fantom-foundation/
 
 cd $GOPATH/src/github.com/Fantom-foundation
 
-git clone https://github.com/Fantom-foundation/lachesis.git
+git clone https://github.com/Fantom-foundation/go-lachesis.git
 
 export GOPATH=$HOME/work
 
-cd $GOPATH/src/github.com/Fantom-foundation/lachesis
+cd $GOPATH/src/github.com/Fantom-foundation/go-lachesis
 
 curl https://glide.sh/get \| sh
 
@@ -145,7 +145,7 @@ mkdir -p $HOME/work/src/github.com/user/
 
 cd $HOME/work/src/github.com/user/
 
-git clone https://github.com/Fantom-foundation/lachesis.git
+git clone https://github.com/Fantom-foundation/go-lachesis.git
 
 apt-get install -y build-essential
 
@@ -175,9 +175,7 @@ vi /root/.lachesis/peers.json
 
 "NetAddr":"ip:12000",
 
-"PubKeyHex":"0x0448C9212873C76DE0086DA680F9329735C40674B5FA05105886548B217273B0AFA02D73157F
-
-4D96DACFE1D9E44DBB2608F5C60D037743DB18567B82D077CBAE40"
+"PubKeyHex":"0x0448C9212873C76DE0086DA680F9329735C40674B5FA05105886548B217273B0AFA02D73157F4D96DACFE1D9E44DBB2608F5C60D037743DB18567B82D077CBAE40"
 
 },
 
@@ -185,9 +183,7 @@ vi /root/.lachesis/peers.json
 
 "NetAddr":"ip:12000",
 
-"PubKeyHex":"0x04C503A238046D9095B548E61939CA58BE926C6809F7205CD2D671A88C4E8369754ADE343FB
-
-B4FBE9A46118EB549753B76B18243369E0475A319989F06879CFE19"
+"PubKeyHex":"0x04C503A238046D9095B548E61939CA58BE926C6809F7205CD2D671A88C4E8369754ADE343FBB4FBE9A46118EB549753B76B18243369E0475A319989F06879CFE19"
 
 },
 
@@ -195,9 +191,7 @@ B4FBE9A46118EB549753B76B18243369E0475A319989F06879CFE19"
 
 "NetAddr":"ip:12000",
 
-"PubKeyHex":"0x046A584F2FBDF61A36B8D30461C9285B817F60271D41B7B7EC445EF73DD2B363B1F782D5FE9
-
-6D3D08B71750F4D07CC137AE7AD9A95574791737E6E407880015B3A"
+"PubKeyHex":"0x046A584F2FBDF61A36B8D30461C9285B817F60271D41B7B7EC445EF73DD2B363B1F782D5FE96D3D08B71750F4D07CC137AE7AD9A95574791737E6E407880015B3A"
 
 }
 
@@ -227,9 +221,7 @@ key found in priv\_key.pem
 
 "NetAddr":"ip:12000",
 
-"PubKeyHex":"0x0448C9212873C76DE0086DA680F9329735C40674B5FA05105886548B217273B0AFA02D73157F
-
-4D96DACFE1D9E44DBB2608F5C60D037743DB18567B82D077CBAE40"
+"PubKeyHex":"0x0448C9212873C76DE0086DA680F9329735C40674B5FA05105886548B217273B0AFA02D73157F4D96DACFE1D9E44DBB2608F5C60D037743DB18567B82D077CBAE40"
 
 },
 
@@ -237,9 +229,7 @@ key found in priv\_key.pem
 
 "NetAddr":"ip:12000",
 
-"PubKeyHex":"0x04C503A238046D9095B548E61939CA58BE926C6809F7205CD2D671A88C4E8369754ADE343FB
-
-B4FBE9A46118EB549753B76B18243369E0475A319989F06879CFE19"
+"PubKeyHex":"0x04C503A238046D9095B548E61939CA58BE926C6809F7205CD2D671A88C4E8369754ADE343FBB4FBE9A46118EB549753B76B18243369E0475A319989F06879CFE19"
 
 },
 
@@ -247,9 +237,7 @@ B4FBE9A46118EB549753B76B18243369E0475A319989F06879CFE19"
 
 "NetAddr":"ip:12000",
 
-"PubKeyHex":"0x046A584F2FBDF61A36B8D30461C9285B817F60271D41B7B7EC445EF73DD2B363B1F782D5FE9
-
-6D3D08B71750F4D07CC137AE7AD9A95574791737E6E407880015B3A"
+"PubKeyHex":"0x046A584F2FBDF61A36B8D30461C9285B817F60271D41B7B7EC445EF73DD2B363B1F782D5FE96D3D08B71750F4D07CC137AE7AD9A95574791737E6E407880015B3A"
 
 }
 
@@ -383,43 +371,39 @@ console.log(error);
 
 });
 
-//50c4bf4dde1f383a172f52cb4624f089f685e67e00c6741a3ae03826c99cf082:0xFD00A5fE03CB4672e4380046938cFe5A18456Df4
-
-//7c9d2f34f5869204fe8232442bc2280a613601783fab2b936cf91a054668537a:0xfd9AB87eCEdC912A63f5B8fa3b8d7667d33Fd981
-
 // <span
-class="underline">[http://](http://18.221.128.6:8080/account/629007eb99ff5c3539ada8a5800847eacfc25727)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/account/629007eb99ff5c3539ada8a5800847eacfc25727</span>
+class="underline">[http://](https://vm.fantom.services/account/629007eb99ff5c3539ada8a5800847eacfc25727)[ip:port](https://vm.fantom.services/sendRawTransaction)/account/629007eb99ff5c3539ada8a5800847eacfc25727</span>
 
 // <span class="underline">http://ip:port/sendRawTransaction</span>
 
 // <span
-class="underline">[http://](http://18.221.128.6:8080/transactions)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/transactions</span>
+class="underline">[http://](https://vm.fantom.services/transactions)[ip:port](https://vm.fantom.services/sendRawTransaction)/transactions</span>
 
 // <span
-class="underline">[http://](http://18.221.128.6:8080/accounts)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/accounts</span>
+class="underline">[http://](https://vm.fantom.services/accounts)[ip:port](https://vm.fantom.services/sendRawTransaction)/accounts</span>
 
 // <span
-class="underline">[http://](http://18.221.128.6:8080/transaction/%7B%7D)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/transaction/{}</span>
+class="underline">[http://](https://vm.fantom.services/transaction/%7B%7D)[ip:port](https://vm.fantom.services/sendRawTransaction)/transaction/{}</span>
 
 // <span
-class="underline">[http://](http://18.221.128.6:8080/account/%7B%7D)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/account/{}</span>
+class="underline">[http://](https://vm.fantom.services/account/%7B%7D)[ip:port](https://vm.fantom.services/sendRawTransaction)/account/{}</span>
 
 /\*
 
 <span
-class="underline">[http://](http://18.221.128.6:8080/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4</span>
+class="underline">[http://](https://vm.fantom.services/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4)[ip:port](https://vm.fantom.services/sendRawTransaction)/account/0xFD00A5fE03CB4672e4380046938cFe5A18456Df4</span>
 
 {"address":"0xFD00A5fE03CB4672e4380046938cFe5A18456Df4","balance":9999790000000000000000,"nonce":1}
 
 <span
-class="underline">[http://](http://18.221.128.6:8080/transaction/0x68a07a9dc6ff0052e42f4e7afa117e90fb896eda168211f040da69606a2aeddc)[ip:port](http://18.221.128.6:8080/sendRawTransaction)/transaction/0x68a07a9dc6ff0052e42f4e7afa117e90fb896eda168211f040da69606a2aeddc</span>
+class="underline">[http://](https://vm.fantom.services/transaction/0x68a07a9dc6ff0052e42f4e7afa117e90fb896eda168211f040da69606a2aeddc)[ip:port](https://vm.fantom.services/sendRawTransaction)/transaction/0x68a07a9dc6ff0052e42f4e7afa117e90fb896eda168211f040da69606a2aeddc</span>
 
 {"root":"0x7ed3e21533e05c18ded09e02d7bf6bf812c218a3a7af8c6b5cc23b5cb4951069","transactionHash":"0x68a07a9dc6ff0052e42f4e7afa117e90fb896eda168211f040da69606a2aeddc","from":"0xfd00a5fe03cb4672e4380046938cfe5a18456df4","to":"0xfd00a5fe03cb4672e4380046938cfe5a18456df4","gasUsed":21000,"cumulativeGasUsed":21000,"contractAddress":"0x0000000000000000000000000000000000000000","logs":\[\],"logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","failed":false}
 
 function getNonce(tx) {
 
 axios.get('<span
-class="underline">[http://](http://18.221.128.6:8080/account/'+tx.from)[ip:port](http://18.221.128.6:8080/sendRawTransaction)[/account/'+tx.from](http://18.221.128.6:8080/account/'+tx.from)</span>)
+class="underline">[http://](https://vm.fantom.services/account/'+tx.from)[ip:port](https://vm.fantom.services/sendRawTransaction)[/account/'+tx.from](http://18.221.128.6:8080/account/'+tx.from)</span>)
 
 .then(function (response) {
 
@@ -517,7 +501,7 @@ const serializedTx = tx.serialize()
 
 const hexTx = '0x' + serializedTx.toString('hex')
 
-axios.post('http://18.224.109.107:8080/sendRawTransaction', hexTx)
+axios.post('https://vm.fantom.services/sendRawTransaction', hexTx)
 
 .then(function (response) {
 
@@ -535,7 +519,7 @@ Get Contract Address
 --------------------
 
 Call [<span
-class="underline">http://18.224.109.107:8080/tx/0x81163ffaa2e05720bfb772e58edec81bf5640f9dbebe0105720cfeb9066256da</span>](http://18.224.109.107:8080/tx/0x81163ffaa2e05720bfb772e58edec81bf5640f9dbebe0105720cfeb9066256da)
+class="underline">https://vm.fantom.services/tx/0x81163ffaa2e05720bfb772e58edec81bf5640f9dbebe0105720cfeb9066256da</span>](https://vm.fantom.services/tx/0x81163ffaa2e05720bfb772e58edec81bf5640f9dbebe0105720cfeb9066256da)
 
 {"root":"0x3c7b6e8900b625a5c0f5610ff1a6414ae078f6f9fbe3f69511074b642f7a30c8","transactionHash":"0x81163ffaa2e05720bfb772e58edec81bf5640f9dbebe0105720cfeb9066256da","from":"0x5a7fcbe8e848e957166631e5dabd683210f06e7c","to":null,"value":0,"gas":1000000,"gasUsed":242199,"gasPrice":0,"cumulativeGasUsed":242199,"contractAddress":"0x8efe306de45fe1f3cdf0338c8d5d1c30f60ba286","logs":\[\],"logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","error":"","failed":false}
 
